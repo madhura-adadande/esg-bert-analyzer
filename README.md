@@ -3,8 +3,7 @@
 An end-to-end pipeline that classifies corporate disclosure text into
 **Environmental**, **Social**, **Governance**, or **None (financial)**
 categories, built around a FinBERT-family financial LLM and served through a
-Gradio web app. Inspired by
-[sahilk710/esg-bert-analyzer](https://github.com/sahilk710/esg-bert-analyzer).
+Gradio web app.
 
 ## What's included
 
@@ -114,14 +113,3 @@ Once it finishes, the app is live at `https://huggingface.co/spaces/your-usernam
 pip install pytest
 pytest
 ```
-
-## Notes
-
-* The original project fine-tuned `ProsusAI/finbert` from scratch on the
-  FinanceMTEB benchmark, reaching 90.3% accuracy via hyperparameter search.
-  This version starts from an already ESG-specialized checkpoint
-  (`yiyanghkust/finbert-esg`) so the web app is useful immediately, and
-  demonstrates the same LoRA fine-tuning workflow on a small sample dataset
-  for further specialization.
-* No GPU is required; both inference and the LoRA demo run on CPU (Apple
-  Metal/MPS and CUDA are used automatically when available).
