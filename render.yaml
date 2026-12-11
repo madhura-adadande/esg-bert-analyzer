@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: esg-bert-analyzer
+    runtime: docker
+    plan: starter # torch + transformers need >512MB RAM; Render's free tier will OOM loading the model
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: 7860
+    healthCheckPath: /
+    autoDeploy: true

@@ -73,6 +73,26 @@ adapter and saves it to `checkpoints/esg_lora_adapter/`. The next time you
 run `app.py` or instantiate `ESGClassifier()`, the adapter is detected
 automatically and merged into the model before inference.
 
+## Deploy to Render
+
+This repo includes a `Dockerfile` and `render.yaml` (Render's Blueprint format)
+so it deploys as a persistent Docker web service:
+
+1. Push this repo to GitHub.
+2. In the [Render dashboard](https://dashboard.render.com), choose **New > Blueprint**
+   and point it at this GitHub repo. Render reads `render.yaml` and provisions
+   the `esg-bert-analyzer` web service automatically.
+3. The first deploy builds the Docker image, installs dependencies, and starts
+   `python app.py`, which binds `0.0.0.0:7860` (Render routes your public URL to
+   that port automatically).
+
+Note: `torch` + `transformers` need more than 512MB RAM to load the model, so
+use at least Render's **Starter** plan (set in `render.yaml`), not the free tier.
+
+Alternatively, without the Blueprint, create a Render **Web Service** manually
+with Environment = Docker and the repo root as the build context; Render will
+pick up the `Dockerfile` directly.
+
 ## Deploy to Hugging Face Spaces
 
 This app can be pushed straight to a live [Hugging Face Space](https://huggingface.co/spaces) (free hosting built for Gradio apps):
