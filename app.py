@@ -10,6 +10,8 @@ Run with:
 
 from __future__ import annotations
 
+import os
+
 import gradio as gr
 
 from src.esg_analyzer.classifier import get_default_classifier
@@ -64,4 +66,8 @@ def build_app() -> gr.Blocks:
 
 if __name__ == "__main__":
     app = build_app()
-    app.launch(server_name="127.0.0.1", server_port=7891)
+    # Hugging Face Spaces sets PORT=7860 and expects the app to bind 0.0.0.0;
+    # locally we default to 127.0.0.1 on an uncommon port.
+    host = os.environ.get("HOST", "0.0.0.0" if os.environ.get("SPACE_ID") else "127.0.0.1")
+    port = int(os.environ.get("PORT", "7860" if os.environ.get("SPACE_ID") else "7891"))
+    app.launch(server_name=host, server_port=port)

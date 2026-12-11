@@ -73,6 +73,21 @@ adapter and saves it to `checkpoints/esg_lora_adapter/`. The next time you
 run `app.py` or instantiate `ESGClassifier()`, the adapter is detected
 automatically and merged into the model before inference.
 
+## Deploy to Hugging Face Spaces
+
+This app can be pushed straight to a live [Hugging Face Space](https://huggingface.co/spaces) (free hosting built for Gradio apps):
+
+```bash
+pip install huggingface_hub
+export HF_TOKEN=hf_...   # a token with write access: https://huggingface.co/settings/tokens
+python scripts/deploy_hf_space.py --space your-username/esg-bert-analyzer
+```
+
+This creates the Space (if it doesn't exist) and uploads `app.py`, `requirements.txt`,
+and `src/`, along with a Space-specific `README.md` carrying the metadata Hugging
+Face needs to run it as a Gradio SDK Space. Add `--private` to keep the Space private.
+Once it finishes, the app is live at `https://huggingface.co/spaces/your-username/esg-bert-analyzer`.
+
 ## Run the tests
 
 ```bash
